@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UNO 拼图 · 填满灰色</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body class="theme-anime">
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+      <div id="fx-vignette" aria-hidden="true"></div>
+      <div id="hud">
+        <header class="hud-top">
+          <div class="stage-name" id="stage-name">第 1 关 · 热身</div>
+          <div class="target-box">
+            <span class="label">已填</span>
+            <span class="value" id="target-score">0/15</span>
+          </div>
+          <div class="turn-box">
+            <div id="turn-banner">你的回合</div>
+            <!-- 步数只在右上角展示，中间不重复 -->
+            <div id="turns-left" class="hidden" aria-hidden="true"></div>
+            <div class="threat-line" id="threat-preview">下一威胁：—</div>
+            <div class="threat-line block-line muted" id="edge-blocks"></div>
+          </div>
+          <div class="score-box">
+            <div class="row steps-row">
+              <span class="chips-label" id="steps-label">步数</span>
+              <span class="chips" id="chips">0/28</span>
+            </div>
+            <div class="row estimate hidden" id="estimate-row" aria-hidden="true">
+              <span>进度</span>
+              <span id="estimate">0</span>
+            </div>
+            <div class="row muted hidden" id="chain-info" aria-hidden="true"></div>
+            <div class="row muted hidden" id="mult" aria-hidden="true">×1</div>
+          </div>
+        </header>
+
+        <div class="jokers" id="jokers"></div>
+
+        <div class="board-wrap">
+          <div class="center-hint" id="center-hint"></div>
+          <div id="board" class="board" aria-label="棋盘"></div>
+        </div>
+
+        <div id="hud-spacer" class="hud-spacer" aria-hidden="true"></div>
+
+        <div class="hand-ui" id="hand-ui"></div>
+
+        <div class="actions">
+          <button type="button" id="btn-draw" class="btn-draw">抽牌 4</button>
+          <button type="button" id="btn-uno" class="btn-uno" disabled>UNO!</button>
+        </div>
+
+        <div class="color-picker hidden" id="color-picker">
+          <p>指定颜色</p>
+          <div class="swatches">
+            <button type="button" data-color="red" class="sw red">红</button>
+            <button type="button" data-color="yellow" class="sw yellow">黄</button>
+            <button type="button" data-color="green" class="sw green">绿</button>
+            <button type="button" data-color="blue" class="sw blue">蓝</button>
+          </div>
+        </div>
+
+        <div class="modal hidden" id="modal">
+          <div class="modal-card">
+            <h2 id="modal-title">结算</h2>
+            <p id="modal-body"></p>
+            <button type="button" id="modal-btn" class="btn-primary">继续</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
