@@ -1,14 +1,20 @@
 # Agent 说明
 
-## 双模式（强制）
+## 三模式（强制）
 
-本项目 **只有两种模式**，见 `docs/00-双模式声明.md`：
+本项目 **三种互斥模式**，见 `docs/00-双模式声明.md`：
 
-1. **`puzzle` 拼图** → 只读 `docs/08-拼图模式-今晚简版.md`  
-2. **`campaign` 战役** → 读 `docs/00-已锁定决策.md` 及边疆/敌人/算分  
+1. **`puzzle` 拼图** → `docs/08-拼图模式-今晚简版.md` · 入口 `index.html`（默认）  
+2. **`campaign` 战役** → `docs/00-已锁定决策.md` 及边疆/敌人/算分  
+3. **`versus` 对战** → `docs/08-对战模式.md` · 入口 **`index-versus.html`**  
 
-回答或实现前先写：`【模式：puzzle / campaign】`。  
+回答或实现前先写：`【模式：puzzle / campaign / versus】`。  
 **禁止**混用通关条件。
+
+## 对战工程隔离
+
+见 `docs/design/08-对战模式-开发计划.md` **§0.0 硬约束**。  
+独立 `VersusGame` / `VersusHud` / `VersusBoardView`；**打破硬约束须用户确认**。
 
 ## 优先级
 

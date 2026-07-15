@@ -1,16 +1,19 @@
-import type { Color, Rank } from './types';
+import type { Color, GameMode, Rank } from './types';
 
 /**
  * ========== 可调数值（随便改）==========
  * 文档：docs/09-可调数值表.md、docs/04-棋盘算分规则.md
  * 对齐 Notebook「uno棋盘版」现行 Demo + 敌人方案 C
+ *
+ * 对战 versus：数值见 TUNABLE.versus；入口为 index-versus.html（默认 gameMode 仍为 puzzle）
  */
 export const TUNABLE = {
   /**
    * campaign = 边疆/威胁原模式
    * puzzle = 今晚简版：剪影填满通关（默认）
+   * versus = 热座对战（请用独立页 index-versus.html，勿改此默认）
    */
-  gameMode: 'puzzle' as 'campaign' | 'puzzle',
+  gameMode: 'puzzle' as GameMode,
 
   // —— 地图模式（campaign 用；puzzle 固定 9×9 剪影）——
   /**
@@ -79,6 +82,52 @@ export const TUNABLE = {
     { id: 9, puzzleId: 'ring' as const, name: '戒指' },
     { id: 10, puzzleId: 'nexus' as const, name: '星核' },
   ] as const,
+
+  /**
+   * 对战模式数值（docs/08-对战模式.md）
+   * 仅 versus 入口使用；不改变 puzzle/campaign 行为
+   */
+  versus: {
+    goldTarget: 60,
+    mainActionsLimit: 30,
+    drawPerTurn: 3,
+    handMax: 8,
+    startHand: 7,
+    goldMineFace0: 1,
+    goldMineFuncPlace: 3,
+    goldMineUpkeep: 1,
+    megaPlaceBonus: 20,
+    megaUpkeep: 1,
+    turretAmmoCap: 3,
+    goldsPerSide: 2,
+    turretsPerSide: 1,
+    spawnP0: { row: 8, col: 4 },
+    spawnP1: { row: 0, col: 4 },
+    mega: { row: 4, col: 4 },
+    boardRows: 9,
+    boardCols: 9,
+    /**
+     * 敌方 AI（docs/design/08-对战模式-敌方AI-方案草案.md v1.0）
+     * 默认人机：P0 人类、P1 AI、normal
+     */
+    ai: {
+      /** 对战页默认是否 AI 对手 */
+      defaultOpponent: 'ai' as 'human' | 'ai',
+      seat: 1 as 0 | 1,
+      difficulty: 'normal' as 'easy' | 'normal' | 'hard',
+      temperature: { easy: 1.15, normal: 0.7, hard: 0.35 },
+      topK: { easy: 2, normal: 4, hard: 6 },
+      /** 思考延迟 [min,max] ms */
+      thinkingMs: {
+        easy: [400, 700] as [number, number],
+        normal: [600, 1100] as [number, number],
+        hard: [900, 1600] as [number, number],
+      },
+      skillDelayMs: { easy: 280, normal: 380, hard: 450 },
+      /** true 时几乎无延迟（调试） */
+      fastMode: false,
+    },
+  },
 
   /**
    * 算分 v2

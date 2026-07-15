@@ -79,6 +79,8 @@ export function cardLabel(card: { rank: Rank }): string {
       return '+2';
     case 'reverse':
       return '转向';
+    case 'skip':
+      return '跳过';
     case 'wild':
       return '万能';
     case 'wild4':

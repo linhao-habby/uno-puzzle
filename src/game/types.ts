@@ -12,6 +12,7 @@ export type Rank =
   | '9'
   | 'draw2'
   | 'reverse'
+  | 'skip'
   | 'wild'
   | 'wild4';
 
@@ -36,8 +37,8 @@ export interface CellCard {
 
 export type MapMode = 'arena5' | 'frontier' | 'puzzle';
 
-/** campaign = 原边疆/威胁；puzzle = 今晚拼图限时填满 */
-export type GameMode = 'campaign' | 'puzzle';
+/** campaign = 原边疆/威胁；puzzle = 今晚拼图限时填满；versus = 热座对战（独立入口） */
+export type GameMode = 'campaign' | 'puzzle' | 'versus';
 
 export interface Cell {
   row: number;

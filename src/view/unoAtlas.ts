@@ -111,6 +111,7 @@ export function faceIdForCard(card: Card, currentColor?: Color | null): string {
 function rankToAtlas(rank: Rank): string {
   if (rank === 'draw2') return 'draw2';
   if (rank === 'reverse') return 'reverse';
+  if (rank === 'skip') return 'skip';
   return rank;
 }
 
@@ -216,11 +217,22 @@ export function cropCardCanvasSync(
   return canvas;
 }
 
-/** DOM 用：已翻转的 dataURL（带缓存） */
+/** 图集是否已加载且该牌有独立 UV（非 silent 回退到 back） */
+export function hasAtlasFace(
+  card: Card,
+  currentColor?: Color | null,
+): boolean {
+  if (!atlasImage?.complete) return false;
+  const id = faceIdForCard(card, currentColor);
+  return FACE.has(id);
+}
+
+/** DOM 用：已翻转的 dataURL（带缓存）；无正式 UV / 图集未加载 → null */
 export function getCardFaceDataUrl(
   card: Card,
   currentColor?: Color | null,
 ): string | null {
+  if (!hasAtlasFace(card, currentColor)) return null;
   const id = faceIdForCard(card, currentColor);
   const cached = faceDataUrlCache.get(id);
   if (cached) return cached;
@@ -247,6 +259,7 @@ export async function preloadFaceDataUrls(): Promise<void> {
     '9',
     'draw2',
     'reverse',
+    'skip',
   ] as const;
   const colors: Color[] = ['red', 'yellow', 'green', 'blue'];
   for (const color of colors) {
@@ -278,7 +291,7 @@ export function atlasCssForCard(
       backgroundPosition: 'center',
     };
   }
-  // 图集未就绪时的占位
+  // 图集未就绪 / 无此牌 UV：临时占位（调用方可再叠 temp 内容）
   return {
     backgroundImage: 'none',
     backgroundColor: '#333',

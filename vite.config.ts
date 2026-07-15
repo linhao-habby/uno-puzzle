@@ -1,3 +1,4 @@
+import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
@@ -11,5 +12,11 @@ export default defineConfig({
   build: {
     target: 'esnext',
     assetsDir: 'assets',
+    rollupOptions: {
+      input: {
+        main: resolve(__dirname, 'index.html'),
+        versus: resolve(__dirname, 'index-versus.html'),
+      },
+    },
   },
 });

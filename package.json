@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:versus": "vite --open /index-versus.html",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview"
   },

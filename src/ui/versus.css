@@ -1,0 +1,701 @@
+/* 对战专用样式 · versus- 前缀 · 不覆盖拼图全局 hand-ui 等默认语义 */
+
+.versus-app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.versus-app #game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.versus-hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 10;
+}
+
+.versus-hud-top {
+  pointer-events: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12px 14px 0;
+  padding: 10px 14px;
+  background: var(--panel, #fff8fc);
+  color: var(--text, #1a1228);
+  border: 3px solid var(--panel-edge, #1a1228);
+  border-radius: 14px;
+  box-shadow: var(--panel-shadow, 0 5px 0 #1a1228);
+  font-weight: 700;
+}
+
+.versus-stage {
+  font-size: 1.05rem;
+}
+
+.versus-turn {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #1a1228;
+  color: #fff8fc;
+  font-size: 0.9rem;
+}
+
+.versus-gold {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+}
+
+.versus-p0 {
+  color: #4db8ff;
+}
+
+.versus-p1 {
+  color: #ff4d6d;
+}
+
+.versus-sep {
+  opacity: 0.45;
+}
+
+.versus-target {
+  margin-left: 6px;
+  font-size: 0.85rem;
+  color: var(--muted, #6b5a78);
+  font-weight: 600;
+}
+
+.versus-actions {
+  font-size: 0.9rem;
+  color: var(--muted, #6b5a78);
+}
+
+.versus-legend {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted, #6b5a78);
+  white-space: nowrap;
+}
+
+.versus-ammo {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #5a6578;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: rgba(90, 100, 120, 0.12);
+}
+
+.versus-skill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.versus-skill-row.hidden {
+  display: none;
+}
+
+.versus-btn-fire {
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 3px solid #1a1228;
+  background: #ff6b4a;
+  color: #1a1228;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #1a1228;
+}
+
+.versus-btn-fire:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.versus-btn-end {
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 3px solid #1a1228;
+  background: #c5c0d8;
+  color: #1a1228;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #1a1228;
+}
+
+.versus-btn-cancel-fire {
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 3px solid #1a1228;
+  background: #fff;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.versus-btn-draw.hidden {
+  display: none;
+}
+
+.versus-btn-recolor {
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 3px solid #1a1228;
+  background: #f0abfc;
+  color: #1a1228;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #1a1228;
+}
+
+.versus-btn-recolor:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.versus-card-skill-skip {
+  outline: 2px dashed #7c3aed;
+}
+
+.versus-card-skill-wild {
+  outline: 2px dashed #db2777;
+}
+
+.versus-hand-tip {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(255, 248, 252, 0.85);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* M6 Juice */
+.versus-input-locked {
+  pointer-events: none;
+}
+
+.versus-input-locked .versus-hud {
+  pointer-events: none;
+}
+
+.versus-turn-banner {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  top: 28%;
+  transform: translate(-50%, -20px) scale(0.9);
+  z-index: 25;
+  padding: 12px 28px;
+  border-radius: 16px;
+  border: 3px solid #1a1228;
+  background: #4db8ff;
+  color: #1a1228;
+  font-weight: 900;
+  font-size: 1.35rem;
+  box-shadow: 0 6px 0 #1a1228;
+  opacity: 0;
+  transition:
+    opacity 0.15s ease,
+    transform 0.25s cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+.versus-turn-banner.p1 {
+  background: #ff4d6d;
+  color: #fff8fc;
+}
+
+.versus-turn-banner.show {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.versus-turn-locked {
+  animation: versus-lock-pulse 0.55s ease;
+  background: #7c3aed !important;
+}
+
+@keyframes versus-lock-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.08);
+  }
+}
+
+/* 复用 styles 里的 #app 震屏；versus 根也是 #app */
+
+.versus-mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.versus-mode-btn {
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 2px solid #1a1228;
+  background: #eee;
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.versus-mode-btn.active {
+  background: #4db8ff;
+}
+
+.versus-diff {
+  padding: 4px 6px;
+  border-radius: 8px;
+  border: 2px solid #1a1228;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.versus-thinking {
+  margin: 6px 0 0;
+  font-weight: 800;
+  color: #ffe08a;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  animation: versus-think-pulse 1s ease-in-out infinite;
+}
+
+.versus-thinking.hidden {
+  display: none;
+}
+
+@keyframes versus-think-pulse {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.versus-ai-turn .versus-hand,
+.versus-ai-turn .versus-skill-row,
+.versus-ai-turn .versus-btn-draw {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.versus-center {
+  pointer-events: none;
+  text-align: center;
+  padding: 0 20px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.versus-status {
+  margin: 0 0 8px;
+  padding: 12px 16px;
+  background: rgba(26, 18, 40, 0.72);
+  border: 2px solid rgba(255, 214, 232, 0.45);
+  border-radius: 12px;
+  color: #fff8fc;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.versus-hint {
+  margin: 0;
+  min-height: 1.2em;
+  color: #ffe8a8;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.versus-m0-badge {
+  margin: 14px 0 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: rgba(255, 248, 252, 0.75);
+}
+
+.versus-footer {
+  pointer-events: auto;
+  padding: 12px 16px 18px;
+  text-align: center;
+}
+
+.versus-link {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--panel, #fff8fc);
+  color: var(--text, #1a1228);
+  border: 2px solid var(--panel-edge, #1a1228);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 3px 0 #1a1228;
+}
+
+.versus-link:hover {
+  transform: translateY(-1px);
+}
+
+.versus-link:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #1a1228;
+}
+
+.versus-turn-p1 {
+  background: #ff4d6d !important;
+}
+
+.versus-bottom {
+  pointer-events: auto;
+  padding: 0 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.versus-pass {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: rgba(255, 248, 252, 0.9);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.versus-hand {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  max-width: min(980px, 100%);
+  max-height: 160px;
+  overflow-y: auto;
+  padding: 6px 4px;
+  align-items: flex-end;
+}
+
+/* 正式 UNO 比例约 63:88 */
+.versus-card {
+  width: 62px;
+  height: 92px;
+  border-radius: 10px;
+  border: 3px solid #1a1228;
+  box-shadow: 0 4px 0 #1a1228;
+  cursor: pointer;
+  position: relative;
+  font-weight: 800;
+  color: #1a1228;
+  padding: 0;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: transform 0.12s var(--ease-pop, ease);
+  background: #2a2438;
+}
+
+/* 正式图集面 */
+.versus-card.has-face {
+  background-color: transparent;
+}
+
+.versus-card.has-face::before {
+  display: none;
+}
+
+/* 临时牌：色块底 */
+.versus-card.temp-face {
+  background: linear-gradient(160deg, #fff 0%, #f0e8f8 100%);
+}
+
+.versus-card.temp-face::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 6px;
+  background: var(--card-c, #888);
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.versus-card.selected {
+  transform: translateY(-12px) scale(1.06);
+  outline: 3px solid #ffd24a;
+  z-index: 2;
+  box-shadow: 0 8px 0 #1a1228;
+}
+
+.versus-card:not(.disabled):hover {
+  transform: translateY(-6px);
+}
+
+.versus-card.selected:hover {
+  transform: translateY(-12px) scale(1.06);
+}
+
+.versus-card-temp {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.versus-card-label {
+  position: relative;
+  font-size: 1rem;
+  z-index: 1;
+}
+
+.versus-card-dot {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--card-c);
+  border: 1px solid #1a1228;
+  z-index: 1;
+}
+
+.versus-card-wild {
+  position: absolute;
+  right: 5px;
+  bottom: 4px;
+  font-size: 0.7rem;
+  font-weight: 900;
+  z-index: 1;
+}
+
+/* 正式牌上的战技角标 */
+.versus-card-skill-badge {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  transform: translateX(-50%);
+  z-index: 2;
+  font-size: 0.62rem;
+  font-weight: 900;
+  padding: 1px 5px;
+  border-radius: 6px;
+  border: 1.5px solid #1a1228;
+  background: rgba(255, 248, 252, 0.92);
+  color: #1a1228;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.versus-card-skill-skip.has-face {
+  box-shadow: 0 4px 0 #1a1228, 0 0 0 2px #7c3aed;
+}
+
+.versus-card-skill-wild.has-face {
+  box-shadow: 0 4px 0 #1a1228, 0 0 0 2px #db2777;
+}
+
+.versus-action-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.versus-btn-draw {
+  pointer-events: auto;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 3px solid #1a1228;
+  background: #4db8ff;
+  color: #1a1228;
+  font-weight: 800;
+  font-size: 1rem;
+  box-shadow: 0 4px 0 #1a1228;
+  cursor: pointer;
+}
+
+.versus-btn-draw:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.versus-btn-draw:not(:disabled):active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #1a1228;
+}
+
+.versus-color-picker {
+  pointer-events: auto;
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+  background: var(--panel, #fff8fc);
+  color: var(--text, #1a1228);
+  border: 3px solid #1a1228;
+  border-radius: 16px;
+  padding: 16px 20px;
+  box-shadow: 0 8px 0 #1a1228;
+  text-align: center;
+  font-weight: 700;
+}
+
+.versus-color-picker.hidden {
+  display: none;
+}
+
+.versus-swatches {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin: 10px 0;
+}
+
+.versus-sw {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 3px solid #1a1228;
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 0.75rem;
+}
+
+.versus-sw-red {
+  background: #ff4d6d;
+}
+.versus-sw-yellow {
+  background: #ffd24a;
+}
+.versus-sw-green {
+  background: #3dd68c;
+}
+.versus-sw-blue {
+  background: #4db8ff;
+}
+
+.versus-btn-cancel {
+  margin-top: 4px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 2px solid #1a1228;
+  background: #eee;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.versus-gold-pop {
+  margin: 8px 0 0;
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #ffd24a;
+  text-shadow: 0 2px 0 #1a1228, 0 0 12px rgba(255, 200, 40, 0.6);
+}
+
+.versus-gold-pop.hidden {
+  display: none;
+}
+
+.versus-gold-pop-anim {
+  animation: versus-gold-pop 0.85s ease-out;
+}
+
+@keyframes versus-gold-pop {
+  0% {
+    transform: translateY(8px) scale(0.85);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-18px) scale(1);
+  }
+}
+
+.versus-modal {
+  pointer-events: auto;
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 8, 20, 0.55);
+}
+
+.versus-modal.hidden {
+  display: none;
+}
+
+.versus-modal-card {
+  max-width: 420px;
+  margin: 16px;
+  padding: 22px 24px;
+  background: var(--panel, #fff8fc);
+  color: var(--text, #1a1228);
+  border: 3px solid #1a1228;
+  border-radius: 18px;
+  box-shadow: 0 8px 0 #1a1228;
+  text-align: center;
+}
+
+.versus-modal-card h2 {
+  margin: 0 0 10px;
+  font-size: 1.5rem;
+}
+
+.versus-modal-card p {
+  margin: 0 0 16px;
+  white-space: pre-line;
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+.versus-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.versus-btn-primary {
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 3px solid #1a1228;
+  background: #ffd24a;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #1a1228;
+}
+
+.versus-btn-secondary {
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 3px solid #1a1228;
+  background: #e8e0f0;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #1a1228;
+}
